@@ -276,7 +276,7 @@
           <a class="card" href="/propiedades/ashford/"><img src="/propiedades/ashford/img/fachada.webp" alt="Ashford Medical Plaza, Guayama" loading="lazy"><div><small>Comercial · Guayama</small><h3>Oficina 204 · Ashford Medical Plaza</h3><p>986 pies² · 2 estacionamientos · $190,000</p></div></a>
           <a class="card" href="/propiedades/terreno-guayama/"><img src="/propiedades/terreno-guayama/img/aerea-1.webp" alt="Terreno en Bo. Machete, Guayama" loading="lazy"><div><small>Terreno · Guayama</small><h3>18.46 cuerdas · PR-744</h3><p>Terreno llano · $2,800,000</p></div></a>
         </div>
-        <p style="margin-top:22px"><a class="btn btn-ghost" href="/propiedades/">Ver todas las propiedades</a></p>
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary kwpr" href="https://agent.kwpuertorico.com/felixsilvestrini/properties" target="_blank" rel="noopener">Ver todas las propiedades disponibles en PR</a><a class="btn btn-ghost" href="/propiedades/">Mis listados</a></div>
       </div>
     </section>
 
@@ -307,6 +307,7 @@
   (function(){
     var PROP = "Búsqueda de comprador";
     function ev(name, params){ try{ if(typeof gtag==="function") gtag("event", name, params||{}); }catch(e){} }
+    document.querySelectorAll(".kwpr").forEach(function(a){ a.addEventListener("click", function(){ ev("kwpr_click",{page:"compradores"}); try{ if(typeof fbq==="function") fbq("trackCustom","VerPropiedadesKWPR"); }catch(e){} }); });
     document.querySelectorAll(".wa").forEach(function(a){
       a.addEventListener("click", function(){ ev("whatsapp_click",{page:"compradores"}); try{ if(typeof fbq==="function") fbq("track","Contact",{content_name:PROP}); }catch(e){} });
     });
