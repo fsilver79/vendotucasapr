@@ -125,6 +125,13 @@
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRZ6ZMHBHB"></script>
   <script>
+    (function seasonalLogo() {
+      var end = new Date("2027-01-08T04:00:00Z"); // fin del 7 de enero, hora de Puerto Rico
+      document.querySelectorAll("img.site-logo").forEach(function(img) {
+        if (new Date() >= end) img.src = img.getAttribute("data-default-src");
+        else img.classList.add("reyes");
+      });
+    })();
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -343,6 +350,10 @@
     .towns { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
     .towns li { padding: 9px 18px; border-radius: 999px; background: var(--bg-soft); font-size: 16px; }
 
+    .header-row img.site-logo.reyes { height: 52px; }
+    .foot img.site-logo.reyes { height: 46px; }
+    @media (max-width: 600px) { .header-row img.site-logo.reyes { height: 42px; } }
+
     /* Color blocks */
     .warm { background: var(--bg-warm); }
     .dark { background: var(--navy); color: #fff; }
@@ -384,7 +395,7 @@
 
   <header class="site-header">
     <div class="container header-row">
-      <a href="/" aria-label="Inicio"><img src="assets/logos/fs-logo-color-h.png" alt="Félix Silvestrini Real Estate"></a>
+      <a href="/" aria-label="Inicio"><img class="site-logo" src="assets/logos/fs-logo-reyes-color.png" data-default-src="assets/logos/fs-logo-color-h.png" alt="Félix Silvestrini Real Estate"></a>
       <nav class="nav">
         <a href="#situaciones">Tu situación</a>
         <a href="#como-funciona">Cómo funciona</a>
@@ -677,7 +688,7 @@
 
   <footer>
     <div class="container foot">
-      <img src="assets/logos/fs-logo-color-h.png" alt="Félix Silvestrini Real Estate" loading="lazy">
+      <img class="site-logo" src="assets/logos/fs-logo-reyes-color.png" data-default-src="assets/logos/fs-logo-color-h.png" alt="Félix Silvestrini Real Estate" loading="lazy">
       <nav>
         <a href="tel:+17875070107">(787) 507-0107</a>
         <a href="https://wa.me/17875070107" target="_blank" rel="noopener" data-track-whatsapp>WhatsApp</a>
