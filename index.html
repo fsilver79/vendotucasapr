@@ -6,7 +6,7 @@
   <title>¿Cuánto vale tu casa hoy? | Félix Silvestrini Real Estate</title>
   <meta name="description" content="Conoce el valor real de tu propiedad en Puerto Rico y cuánto te quedaría al venderla. Evaluación sin compromiso con Félix Silvestrini, Lic. C-23200.">
   <link rel="canonical" href="https://www.vendotucasapr.com/">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#1a2839">
   <link rel="icon" href="assets/logos/fs-mark-color.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,8 @@
       --slate: #607387;
       --line: #e6e9ee;
       --bg: #ffffff;
-      --bg-soft: #f6f7f9;
+      --bg-soft: #e9f1fb;
+      --bg-warm: #f4ede2;
       --radius: 14px;
       --max: 1120px;
     }
@@ -244,6 +245,23 @@
     .foot nav a { text-decoration: none; }
     .foot .small { width: 100%; font-size: 13px; }
 
+
+    /* Color blocks */
+    .warm { background: var(--bg-warm); }
+    .dark { background: var(--navy); color: #fff; }
+    .dark .eyebrow { color: var(--bronze-soft); }
+    .dark .lead, .dark .hero h1 .serif, .dark .trust, .dark .mistakes p, .dark .x { color: #c9d3df; }
+    .dark h1 .serif { color: #9fc9ea !important; }
+    .dark .mistakes li, .dark .mistakes li:first-child { border-color: rgba(255,255,255,.14); }
+    .dark .x { color: var(--bronze-soft) !important; }
+    .dark .btn { background: var(--bronze-soft); border-color: var(--bronze-soft); color: var(--navy); }
+    .dark .btn-ghost { background: transparent; border-color: rgba(255,255,255,.5); color: #fff; }
+    .dark .card-form { color: var(--navy); box-shadow: 0 30px 70px -30px rgba(0,0,0,.6); border: 0; }
+    .dark .card-form .btn { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .sit { border-top: 3px solid var(--sky); }
+    .method { background: var(--bg-warm); }
+    .step .n { color: var(--sky); opacity: .35; }
+
     @media (max-width: 960px) {
       section { padding: 72px 0; }
       .hero { padding: 40px 0 64px; }
@@ -281,7 +299,7 @@
 
   <main>
     <!-- HERO -->
-    <section class="hero" id="evaluar">
+    <section class="hero dark" id="evaluar">
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">Propietarios en Puerto Rico</p>
@@ -430,7 +448,7 @@
     </section>
 
     <!-- ERRORES -->
-    <section class="soft">
+    <section class="dark">
       <div class="container split">
         <div>
           <p class="eyebrow">Antes de poner el letrero</p>
@@ -473,7 +491,7 @@
     </section>
 
     <!-- SOBRE FÉLIX -->
-    <section class="soft">
+    <section class="warm">
       <div class="container about">
         <picture><source srcset="assets/felix/felix-foto.webp" type="image/webp"><img src="assets/felix/felix-foto.png" alt="Félix Silvestrini" loading="lazy"></picture>
         <div>
@@ -495,7 +513,7 @@
     </section>
 
     <!-- CTA FINAL -->
-    <section class="soft final">
+    <section class="dark final">
       <div class="container">
         <h2>Conocer el valor de tu casa no te compromete a nada.</h2>
         <p class="lead">Te doy el número real y tú decides qué hacer con él.</p>
