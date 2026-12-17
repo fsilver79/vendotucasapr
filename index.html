@@ -124,13 +124,6 @@
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRZ6ZMHBHB"></script>
   <script>
-    (function seasonalLogo() {
-      var end = new Date("2027-01-08T04:00:00Z"); // fin del 7 de enero, hora de Puerto Rico
-      document.querySelectorAll("img.site-logo").forEach(function(img) {
-        if (new Date() >= end) img.src = img.getAttribute("data-default-src");
-        else img.classList.add("reyes");
-      });
-    })();
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -357,9 +350,10 @@
     .hero.dark .lead { margin-left: auto; margin-right: auto; }
     .hero.dark .hero-actions, .hero.dark .trust { justify-content: center; }
     @media (max-width: 600px) { .hero.dark { padding: 64px 0 72px; } }
-    .header-row img.site-logo.reyes { height: 52px; }
-    .foot img.site-logo.reyes { height: 46px; }
-    @media (max-width: 600px) { .header-row img.site-logo.reyes { height: 42px; } }
+    .header-row img.site-logo.reyes { height: 64px; }
+    .site-header .header-row { height: 84px; }
+    .foot img.site-logo.reyes { height: 56px; }
+    @media (max-width: 600px) { .header-row img.site-logo.reyes { height: 50px; } .site-header .header-row { height: 70px; } }
 
     /* Color blocks */
     .warm { background: var(--bg-warm); }
@@ -708,6 +702,15 @@
     </div>
   </footer>
 
+  <script>
+    (function seasonalLogo() {
+      var end = new Date("2027-01-08T04:00:00Z"); // fin del 7 de enero, hora de Puerto Rico
+      document.querySelectorAll("img.site-logo").forEach(function(img) {
+        if (new Date() >= end) img.src = img.getAttribute("data-default-src");
+        else img.classList.add("reyes");
+      });
+    })();
+  </script>
   <script src="https://app.trysoro.com/api/embed/86d29c9f-8732-48d3-bced-54cd92e9c0ef" defer></script>
 
   <script>
