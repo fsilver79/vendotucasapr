@@ -113,6 +113,28 @@
     .gallery figure{position:relative;overflow:hidden;border-radius:var(--r)}
     .gallery img{width:100%;height:100%;object-fit:cover}
     .gallery figcaption{position:absolute;left:12px;bottom:12px;margin:0;background:rgba(29,40,57,.82);color:#fff;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px}
+    .ba-sec{background:var(--navy);color:#fff}
+    .ba{position:relative;aspect-ratio:var(--ar);border-radius:12px;overflow:hidden;margin-top:28px;background:#0f1622;user-select:none}
+    .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+    .ba-line{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+    .ba-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+    .ba-tag{position:absolute;top:14px;font-size:12px;letter-spacing:.18em;font-weight:700;padding:6px 12px;border-radius:999px;pointer-events:none}
+    .ba-tag.l{left:14px;background:#fff;color:var(--navy)}
+    .ba-tag.r{right:14px;background:var(--gold);color:var(--navy)}
+    .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+    .disc{font-size:14px;color:var(--muted);margin-top:14px;font-style:italic}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+    .tab{font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+    .tab.on{background:var(--navy);color:#fff}
+    .opp{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
+    .opp .ba{max-height:640px;justify-self:center;width:100%}
+    .opp .ba[data-portrait]{width:auto;height:600px}
+    .opp-copy b{font-size:13px;letter-spacing:.16em;color:var(--gold)}
+    .opp-copy h3{font-size:34px;line-height:1.1;margin:6px 0 10px}
+    .opp-copy p{color:var(--muted);font-size:18px;margin-bottom:22px}
+    .video{background:var(--navy);color:#fff}
+    .video video{width:100%;border-radius:var(--r);margin-top:26px;background:#000;aspect-ratio:16/9}
     .uses{background:var(--warm)}
     .uses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
     .use{background:#fff;border-radius:var(--r);padding:24px 22px;border-top:3px solid var(--gold)}
@@ -148,18 +170,17 @@
     footer{background:var(--navy);color:var(--pale);padding:34px 0;font-size:14px}
     footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
     footer img{height:40px;width:auto}
-    .wa-float{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#fff;border-radius:999px;padding:13px 18px;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none}
     @media (max-width:900px){
       .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:48px;padding-bottom:56px}
       .hero.has-photo .hero-grid{padding:0}
       .hero h1{font-size:36px}.price{font-size:44px}
       .specs,.uses-grid{grid-template-columns:repeat(2,1fr)}
       .gallery{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:300px}.gallery .g-barra{grid-row:span 1}.gallery .g-barra img{object-position:50% 60%}
-      .know,.contact-grid{grid-template-columns:1fr;gap:28px}
+      .know,.contact-grid,.opp{grid-template-columns:1fr;gap:28px}
+      .opp .ba[data-portrait]{height:auto;width:100%}
       section{padding:56px 0}
       h2{font-size:29px}
       .nav-links .hide-m{display:none}
-      .wa-float{display:inline-flex}
     }
     @media (max-width:480px){.row,.uses-grid{grid-template-columns:1fr}.nav img{height:32px}}
   </style>
@@ -184,7 +205,7 @@
           <h1>Local comercial<br><span class="serif gold">frente a la Carr. 543</span></h1>
           <div class="price">$120,000</div>
           <div class="facts"><span>~2,045 pies²</span><span>Solar 399 m²</span><span>Barra en losa</span><span>Terraza techada</span></div>
-          <p class="sub">Un espacio con barra y terraza listo para tu bar, cafetería o negocio de eventos.</p>
+          <p class="sub">Barra, terraza y área abierta para tu restaurante, bar, cafetería, colmado o negocio de eventos.</p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="#registro">Quiero ser el primero en verlo</a>
             <a class="btn btn-ghost wa" href="https://wa.me/17875070107?text=LOCAL%20%E2%80%94%20Hola%20F%C3%A9lix%2C%20me%20interesa%20el%20local%20comercial%20en%20Santa%20Isabel." target="_blank" rel="noopener">WhatsApp</a>
@@ -211,20 +232,64 @@
           <figure class="g-interior"><img src="img/interior.webp" alt="Área interior abierta con la barra al fondo" loading="lazy" width="1400" height="1049"><figcaption>Área interior</figcaption></figure>
           <figure class="g-calle"><img src="img/calle.webp" alt="Frente del local sobre la Carr. 543" loading="lazy" width="1000" height="1173"><figcaption>Frente a la Carr. 543</figcaption></figure>
         </div>
-        <p class="fine" style="margin-top:12px">Fotos con ajuste de luz y color. Sin cambios a la propiedad.</p>
+        <p class="fine" style="margin-top:12px">Algunas imágenes fueron retocadas digitalmente (luz, color y limpieza).</p>
       </div>
     </section>
 
-    <section class="uses">
+    <section class="ba-sec">
       <div class="wrap">
-        <div class="kicker">Ideal para</div>
-        <h2>Un local, <span class="serif">varias formas de hacerlo producir.</span></h2>
-        <div class="uses-grid">
-          <article class="use"><b>01</b><h3>Bar</h3><p>La barra en losa ya está construida.</p></article>
-          <article class="use"><b>02</b><h3>Cafetería</h3><p>Café, desayunos y almuerzos frente a la carretera.</p></article>
-          <article class="use"><b>03</b><h3>Comida ligera</h3><p>Sándwiches, picadera y comida para llevar.</p></article>
-          <article class="use"><b>04</b><h3>Eventos</h3><p>Terraza techada para actividades privadas.</p></article>
+        <div class="kicker">Antes y después</div>
+        <h2>Hoy es un local listo. <span class="serif gold">Mañana, tu negocio.</span></h2>
+        <p class="lead" style="color:var(--pale)">Desliza para ver la fachada como restaurante y bar en funciones.</p>
+        <div class="ba" style="--ar:1344/752">
+          <img src="img/c-fachada-rest.webp" alt="Visualización conceptual: la fachada como restaurante en funciones" width="1344" height="752" loading="lazy">
+          <div class="ba-before"><img src="img/b-fachada.webp" alt="Fachada del local hoy" width="1344" height="752" loading="lazy"></div>
+          <div class="ba-line"><span>‹ ›</span></div>
+          <span class="ba-tag l">HOY</span><span class="ba-tag r">VISUALIZACIÓN</span>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
         </div>
+        <p class="disc" style="color:var(--pale)">Visualización conceptual. El espacio se vende en su condición actual.</p>
+      </div>
+    </section>
+
+    <section class="uses" id="oportunidades">
+      <div class="wrap">
+        <div class="kicker">Oportunidades</div>
+        <h2>Un local, <span class="serif">varias formas de hacerlo producir.</span></h2>
+        <p class="lead">Escoge un negocio y desliza para comparar con el espacio real.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-b="img/b-interior.webp" data-a="img/c-restaurante.webp" data-ar="1168/880" data-t="Restaurante" data-d="El área interior abierta tiene espacio para mesas, con la barra y el área de servicio al fondo.">Restaurante</button>
+          <button class="tab" data-b="img/b-barra.webp" data-a="img/c-bar.webp" data-ar="880/1168" data-t="Bar" data-d="La barra en losa ya está construida. Ilumínala, añade tablillas y está lista para servir.">Bar</button>
+          <button class="tab" data-b="img/b-barra.webp" data-a="img/c-cafeteria.webp" data-ar="880/1168" data-t="Cafetería" data-d="La misma barra funciona como mostrador para café, desayunos y repostería frente a la carretera.">Cafetería</button>
+          <button class="tab" data-b="img/b-interior.webp" data-a="img/c-colmado.webp" data-ar="1168/880" data-t="Colmado / minimarket" data-d="Góndolas, neveras y caja registradora para servir al barrio todos los días.">Colmado</button>
+          <button class="tab" data-b="img/b-terraza.webp" data-a="img/c-eventos.webp" data-ar="1168/880" data-t="Eventos" data-d="La terraza techada recibe cumpleaños, actividades familiares y eventos privados.">Eventos</button>
+        </div>
+        <div class="opp">
+          <div class="ba" id="opp-ba" style="--ar:1168/880">
+            <img id="opp-a" src="img/c-restaurante.webp" alt="Visualización conceptual del uso seleccionado" width="1168" height="880" loading="lazy">
+            <div class="ba-before"><img id="opp-b" src="img/b-interior.webp" alt="El espacio hoy" width="1168" height="880" loading="lazy"></div>
+            <div class="ba-line"><span>‹ ›</span></div>
+            <span class="ba-tag l">HOY</span><span class="ba-tag r">VISUALIZACIÓN</span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+          </div>
+          <div class="opp-copy">
+            <b id="opp-n">01</b>
+            <h3 id="opp-t">Restaurante</h3>
+            <p id="opp-d">El área interior abierta tiene espacio para mesas, con la barra y el área de servicio al fondo.</p>
+            <a class="btn btn-primary" href="#registro">Me interesa para mi negocio</a>
+          </div>
+        </div>
+        <p class="disc">Visualizaciones conceptuales. El espacio se vende en su condición actual. Usos sujetos a consulta y permisos.</p>
+      </div>
+    </section>
+
+    <section class="video">
+      <div class="wrap">
+        <div class="kicker">Presentación</div>
+        <h2>Recorre las oportunidades <span class="serif gold">en 40 segundos.</span></h2>
+        <video controls preload="none" playsinline poster="img/poster.jpg" id="pres-video">
+          <source src="img/presentacion.mp4" type="video/mp4">
+        </video>
       </div>
     </section>
 
@@ -278,8 +343,10 @@
               <div><label for="f-interes">Lo quiero para</label>
                 <select id="f-interes" name="interes" required>
                   <option value="">Selecciona</option>
+                  <option>Restaurante</option>
                   <option>Bar</option>
                   <option>Cafetería</option>
+                  <option>Colmado / minimarket</option>
                   <option>Comida ligera</option>
                   <option>Eventos</option>
                   <option>Inversión / alquiler</option>
@@ -317,7 +384,6 @@
     </div>
   </footer>
 
-  <a class="wa-float wa" href="https://wa.me/17875070107?text=LOCAL%20%E2%80%94%20Hola%20F%C3%A9lix%2C%20me%20interesa%20el%20local%20comercial%20en%20Santa%20Isabel." target="_blank" rel="noopener">WhatsApp</a>
 
   <script>
   (function(){
@@ -326,6 +392,30 @@
     document.querySelectorAll(".wa").forEach(function(a){
       a.addEventListener("click", function(){ ev("whatsapp_click",{property:PROP}); try{ if(typeof fbq==="function") fbq("track","Contact",{content_name:PROP}); }catch(e){} });
     });
+
+    document.querySelectorAll(".ba").forEach(function(ba){
+      var r = ba.querySelector(".ba-range");
+      r.addEventListener("input", function(){ ba.style.setProperty("--p", r.value + "%"); });
+    });
+    var used = false;
+    document.querySelectorAll(".ba-range").forEach(function(r){ r.addEventListener("change", function(){ if(!used){ used = true; ev("before_after_slide",{property:PROP}); } }); });
+    var tabs = document.querySelectorAll(".tab"), oba = document.getElementById("opp-ba");
+    tabs.forEach(function(t, i){
+      t.addEventListener("click", function(){
+        tabs.forEach(function(x){ x.classList.remove("on"); }); t.classList.add("on");
+        document.getElementById("opp-a").src = t.dataset.a;
+        document.getElementById("opp-b").src = t.dataset.b;
+        oba.style.setProperty("--ar", t.dataset.ar);
+        if (t.dataset.ar === "880/1168") oba.setAttribute("data-portrait",""); else oba.removeAttribute("data-portrait");
+        oba.style.setProperty("--p","50%"); oba.querySelector(".ba-range").value = 50;
+        document.getElementById("opp-n").textContent = ("0" + (i + 1));
+        document.getElementById("opp-t").textContent = t.dataset.t;
+        document.getElementById("opp-d").textContent = t.dataset.d;
+        ev("opportunity_tab",{property:PROP, uso:t.dataset.t});
+      });
+    });
+    var vid = document.getElementById("pres-video");
+    if (vid) vid.addEventListener("play", function once(){ ev("video_play",{property:PROP}); vid.removeEventListener("play", once); });
 
     var form = document.getElementById("lead-form"), err = document.getElementById("form-error"),
         btn = document.getElementById("submit-button"), started = document.getElementById("started-at");
