@@ -44,7 +44,7 @@
     "@type": "RealEstateListing",
     "name": "Local comercial · Carr. 543, Santa Isabel",
     "url": "https://www.vendotucasapr.com/propiedades/local-santa-isabel/",
-    "image": "https://www.vendotucasapr.com/propiedades/local-santa-isabel/img/og.jpg",
+    "image": "https://www.vendotucasapr.com/propiedades/local-santa-isabel/img/fachada.webp",
     "description": "Local comercial de aproximadamente 2,045 pies² (incluye terraza techada) en solar de 399 m², frente a la Carr. 543. Barra en losa y estructura en hormigón.",
     "offers": {"@type": "Offer", "price": "120000", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"},
     "contentLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "Carr. 543, Bo. Peñuelas 135A", "addressLocality": "Santa Isabel", "addressRegion": "PR", "addressCountry": "US"}},
@@ -95,6 +95,9 @@
     .hero-card li{display:grid;grid-template-columns:34px 1fr;gap:12px;counter-increment:s;font-size:17px;color:var(--pale)}
     .hero-card li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:grid;place-items:center}
     .hero-card li b{color:#fff;display:block}
+    .hero-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .hero-photo figcaption{font-size:14px;color:var(--pale);margin-top:10px;opacity:.8}
+    .steps{background:var(--navy);margin-top:26px}
     .hero-img{position:relative;overflow:hidden;min-height:100%}
     .hero-img img{width:100%;height:100%;object-fit:cover}
     /* sections */
@@ -184,14 +187,7 @@
             <a class="btn btn-ghost wa" href="https://wa.me/17875070107?text=LOCAL%20%E2%80%94%20Hola%20F%C3%A9lix%2C%20me%20interesa%20el%20local%20comercial%20en%20Santa%20Isabel." target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </div>
-        <aside class="hero-card" aria-label="Cómo funciona el pre-registro">
-          <div class="kicker">Cómo funciona</div>
-          <ol>
-            <li><div><b>Te pre-registras</b>Nombre, teléfono y tipo de negocio.</div></li>
-            <li><div><b>Recibes la información primero</b>Fotos, detalles y disponibilidad antes de la publicación general.</div></li>
-            <li><div><b>Coordinamos tu visita</b>Visita privada en cuanto abramos las visitas.</div></li>
-          </ol>
-        </aside>
+        <figure class="hero-photo"><img src="img/fachada.webp" alt="Fachada del local comercial frente a la Carr. 543, Bo. Peñuelas, Santa Isabel" width="1600" height="900" fetchpriority="high"><figcaption>Fachada · Carr. 543, Bo. Peñuelas</figcaption></figure>
       </div>
     </header>
 
@@ -253,6 +249,14 @@
           <div class="kicker">Pre-registro</div>
           <h2>Sé el primero en verlo</h2>
           <p class="lead">Déjame tus datos y te envío la información completa antes de la publicación general.</p>
+          <div class="hero-card steps">
+          <div class="kicker">Cómo funciona</div>
+          <ol>
+            <li><div><b>Te pre-registras</b>Nombre, teléfono y tipo de negocio.</div></li>
+            <li><div><b>Recibes la información primero</b>Fotos, detalles y disponibilidad antes de la publicación general.</div></li>
+            <li><div><b>Coordinamos tu visita</b>Visita privada en cuanto abramos las visitas.</div></li>
+          </ol>
+        </div>
           <div class="agent">
             <img src="/felix-foto.webp" alt="Félix Silvestrini" width="72" height="72" loading="lazy">
             <div><b>Félix Silvestrini</b><small>Corredor de Bienes Raíces · Lic. C-23200 · Keller Williams Puerto Rico</small><small><a href="tel:+17875070107">(787) 507-0107</a></small></div>
