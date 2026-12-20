@@ -96,6 +96,7 @@
     .hero-card li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:grid;place-items:center}
     .hero-card li b{color:#fff;display:block}
     .hero-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .gallery .g-interior img{object-position:50% 40%}
     .hero-photo figcaption{font-size:14px;color:var(--pale);margin-top:10px;opacity:.8}
     .steps{background:var(--navy);margin-top:26px}
     .hero-img{position:relative;overflow:hidden;min-height:100%}
@@ -108,8 +109,10 @@
     .spec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
     .spec b{display:block;font-size:30px;line-height:1.1}
     .spec small{color:var(--muted);font-size:15px}
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
-    .gallery img{border-radius:var(--r);width:100%;aspect-ratio:4/3;object-fit:cover}
+    .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:440px 380px;gap:12px;margin-top:30px}
+    .gallery figure{position:relative;overflow:hidden;border-radius:var(--r)}
+    .gallery img{width:100%;height:100%;object-fit:cover}
+    .gallery figcaption{position:absolute;left:12px;bottom:12px;margin:0;background:rgba(29,40,57,.82);color:#fff;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px}
     .uses{background:var(--warm)}
     .uses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
     .use{background:#fff;border-radius:var(--r);padding:24px 22px;border-top:3px solid var(--gold)}
@@ -151,7 +154,7 @@
       .hero.has-photo .hero-grid{padding:0}
       .hero h1{font-size:36px}.price{font-size:44px}
       .specs,.uses-grid{grid-template-columns:repeat(2,1fr)}
-      .gallery{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:300px}.gallery .g-barra{grid-row:span 1}.gallery .g-barra img{object-position:50% 60%}
       .know,.contact-grid{grid-template-columns:1fr;gap:28px}
       section{padding:56px 0}
       h2{font-size:29px}
@@ -202,13 +205,13 @@
           <div class="spec"><b>Barra</b><small>construida en losa</small></div>
           <div class="spec"><b>Hormigón</b><small>estructura</small></div>
         </div>
-        <!-- GALERÍA: descomentar cuando estén las fotos en img/
         <div class="gallery">
-          <img src="img/foto-1.webp" alt="" loading="lazy" width="1200" height="900">
-          <img src="img/foto-2.webp" alt="" loading="lazy" width="1200" height="900">
-          <img src="img/foto-3.webp" alt="" loading="lazy" width="1200" height="900">
+          <figure class="g-terraza"><img src="img/terraza.webp" alt="Terraza techada con columnas de colores y mural" loading="lazy" width="1600" height="1200"><figcaption>Terraza techada</figcaption></figure>
+          <figure class="g-barra"><img src="img/barra.webp" alt="Barra en losa con banquetas" loading="lazy" width="1000" height="1333"><figcaption>Barra en losa</figcaption></figure>
+          <figure class="g-interior"><img src="img/interior.webp" alt="Área interior abierta con la barra al fondo" loading="lazy" width="1400" height="1049"><figcaption>Área interior</figcaption></figure>
+          <figure class="g-calle"><img src="img/calle.webp" alt="Frente del local sobre la Carr. 543" loading="lazy" width="1000" height="1173"><figcaption>Frente a la Carr. 543</figcaption></figure>
         </div>
-        -->
+        <p class="fine" style="margin-top:12px">Fotos con ajuste de luz y color. Sin cambios a la propiedad.</p>
       </div>
     </section>
 
